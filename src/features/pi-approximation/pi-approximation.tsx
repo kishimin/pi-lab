@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Layout } from "../../components/layout";
-import { differenceFromPi, orderByAccuracy } from "./approximations";
+import { differenceFromPi, matchingDecimalDigits, orderByAccuracy } from "./approximations";
 
 const approximations = [
   {
@@ -47,8 +47,8 @@ export const PiApproximationPage = () => {
             <li key={item.label} className="rounded-xl bg-[#f6f6fa] p-4">
               <h2 className="text-lg font-bold">{item.label}</h2>
               <p className="text-sm text-[#61667a]">差 約 {differenceFromPi(item.value).toFixed(differenceFromPi(item.value) < 0.000001 ? 9 : 8)}</p>
-              <label className="block text-sm">πとの一致度
-                <progress className="ml-2" max={100} value={(1 - differenceFromPi(item.value) / Math.PI) * 100} />
+              <label className="block text-sm">πと一致する小数の桁数 {matchingDecimalDigits(item.value)}桁
+                <progress className="ml-2" max={6} value={matchingDecimalDigits(item.value)} />
               </label>
               <button type="button" className="mt-2 text-[#004a6e] underline" aria-expanded={open.includes(item.label)} onClick={() => toggle(item.label)}>
                 {item.label} の{open.includes(item.label) ? "詳細を閉じる" : "詳細を見る"}
