@@ -22,7 +22,7 @@ export const Default: Story = {
     const listItems = within(list).getAllByRole("listitem");
 
     await step("リンクが表示される", async () => {
-      const expected = ["πで伝える"];
+      const expected = ["πの近似値図鑑", "πで伝える"];
       for (let index = 0; index < listItems.length; index++) {
         await expect(
           within(listItems[index]).getByRole("link", { name: expected[index] }),

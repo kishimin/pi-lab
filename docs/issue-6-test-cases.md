@@ -7,3 +7,5 @@
 | Compare accuracy | Select accuracy order and see the closest approximation first | Browser acceptance |
 | Difference calculation | Differences are absolute, and sorting puts smaller differences first | Unit |
 | Detail interaction | Opening a detail and changing sort preserve accessible controls | Component |
+
+Historical references: [Archimedes and the bounds for π](https://mathshistory.st-andrews.ac.uk/HistTopics/Pi_through_the_ages/) and [Zu Chongzhi](https://mathshistory.st-andrews.ac.uk/Biographies/Zu_Chongzhi/).
