@@ -33,8 +33,9 @@ export const PiApproximationPage = () => {
   };
 
   return (
-    <Layout title="πの近似値図鑑">
+    <Layout title={undefined}>
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 text-[#1f2138]">
+        <h1 className="mb-4 text-3xl font-bold md:text-4xl">πの近似値図鑑</h1>
         <p className="mb-8 text-[#61667a]">近似値とπとの差を比べてみましょう。</p>
         <label className="font-semibold">並び替え{" "}
           <select className="rounded border p-2" value={sort} onChange={(event) => setSort(event.target.value)}>
