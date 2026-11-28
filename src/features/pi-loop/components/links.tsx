@@ -5,6 +5,11 @@ export const Links = () => {
   return (
     <ul className={"text-center"}>
       <li>
+        <Link className={"text-xl"} to={paths.piApproximation}>
+          {"πの近似値図鑑"}
+        </Link>
+      </li>
+      <li>
         <Link className={"text-xl"} to={paths.piMessage}>
           {"πで伝える"}
         </Link>

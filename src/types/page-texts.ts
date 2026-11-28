@@ -2,6 +2,7 @@ export const paths = {
   index: "/",
   piMessage: "/pi-message",
   piReceipt: "/pi-receipt",
+  piApproximation: "/pi-approximation",
   privacy: "/privacy",
 } as const;
 
