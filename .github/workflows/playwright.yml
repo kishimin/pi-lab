@@ -22,6 +22,8 @@ jobs:
       run: npx playwright test
     - name: Run receipt acceptance tests
       run: npx playwright test --config=playwright.receipt-acceptance.config.ts
+    - name: Run approximation acceptance tests
+      run: npx playwright test --config=playwright.approximation-acceptance.config.ts
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
