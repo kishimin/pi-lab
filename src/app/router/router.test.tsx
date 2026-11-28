@@ -17,6 +17,15 @@ const setup = (initialEntry: (typeof paths)[keyof typeof paths]) => {
 };
 
 describe("RouterContents", () => {
+  test("一覧から近似値図鑑を開き、精度と背景を確認する", async () => {
+    const { user } = setup(paths.index);
+    await user.click(screen.getByRole("link", { name: "πの近似値図鑑" }));
+    await user.selectOptions(screen.getByLabelText("並び替え"), "accuracy");
+    expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("355 / 113");
+    await user.click(screen.getByRole("button", { name: "22 / 7 の詳細を見る" }));
+    expect(screen.getByText("アルキメデス", { exact: false })).toBeVisible();
+  });
+
   test("一覧画面からπで伝える画面に遷移する", async () => {
     const { user } = setup(paths.index);
 
