@@ -13,6 +13,7 @@ test.describe("割り切れない研究所 VRT", () => {
     piLoopPage,
     piMessagePage,
   }) => {
+    await page.clock.setFixedTime(new Date("2026-01-15T12:00:00Z"));
     await page.addInitScript(() => {
       Math.random = () => 0.5;
     });

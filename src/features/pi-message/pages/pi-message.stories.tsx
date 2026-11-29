@@ -84,7 +84,7 @@ export const SubmitFormSuccess: Story = {
 
         await expect(
           canvas.getByRole("heading", {
-            name: "割り切れないため処理に時間がかかっています",
+            name: (name) => ["割り切れないため処理に時間がかかっています", "πの続きを探しています"].includes(name),
           }),
         ).toBeVisible();
       },
