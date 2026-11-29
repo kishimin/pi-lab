@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 import { getPiDayMessage } from "./pi-day";
 
 describe("記念日の表示", () => {
-  test.each([[2, 14], [6, 22]])("%i月の対象日にπの日を表示する", (month, day) => {
-    expect(getPiDayMessage(new Date(2026, month, day))).toBe("今日はπの日です");
+  test.each([[3, 14], [7, 22]])("%i月の対象日にπの日を表示する", (month, day) => {
+    expect(getPiDayMessage(new Date(2026, month - 1, day))).toBe("今日はπの日です");
   });
   test("6月28日にτの日を表示する", () => {
     expect(getPiDayMessage(new Date(2026, 5, 28))).toBe("今日はτの日です");
