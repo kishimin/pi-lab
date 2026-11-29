@@ -6,6 +6,7 @@ import { Progress } from "../components/progressing-message";
 import { useEffect, useState } from "react";
 import { MessageResult } from "../components/message-result";
 import { generateMessageResult } from "../utils/pi-message";
+import { getPiDayMessage } from "../utils/pi-day";
 import { createShareUrl, readSharedResult } from "../utils/share-result";
 import { Layout } from "../../../components/layout";
 import { pageTitles, paths } from "../../../types/page-texts";
@@ -16,6 +17,7 @@ export const PiMessagePage = () => {
   const [sharedResult] = useState(() => readSharedResult(hash));
   const [result, setResult] = useState<string | null>(sharedResult);
   const [pageType, setPageType] = useState<PageType>(sharedResult ? "result" : "input");
+  const [progress, setProgress] = useState<{ variant: "standard" | "search"; dayMessage: string | null }>({ variant: "standard", dayMessage: null });
 
   const {
     register,
@@ -41,6 +43,7 @@ export const PiMessagePage = () => {
 
   const onSubmit = () => {
     setResult(generateMessageResult());
+    setProgress({ variant: Math.random() <= 0.5 ? "standard" : "search", dayMessage: getPiDayMessage(new Date()) });
     setPageType("progress");
   };
 
@@ -104,7 +107,7 @@ export const PiMessagePage = () => {
       );
 
     case "progress":
-      return <Progress />;
+      return <Progress variant={progress.variant} dayMessage={progress.dayMessage} />;
 
     case "result":
       return (
