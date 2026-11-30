@@ -1,0 +1,28 @@
+export const messages = {
+  ja: {
+    brand: "割り切れない研究所", messageTitle: "πで伝える", message: "メッセージ", send: "πで伝える",
+    required: "メッセージは必須です", tooLong: "メッセージは200文字以内で入力してください",
+    result: "メッセージ結果", retry: "別のメッセージを試す", copy: "共有リンクをコピー", shareLink: "共有リンク",
+    copied: "リンクをコピーしました", copyFailed: "コピーできませんでした。リンクを選択してコピーしてください。", share: "共有する", shareX: "Xで共有",
+    progress: "割り切れないため処理に時間がかかっています", search: "πの続きを探しています", piDay: "今日はπの日です", tauDay: "今日はτの日です",
+    contact: "お問い合わせ", privacy: "プライバシーポリシー", footer: "フッター", analytics: "アクセス解析について",
+    privacyIntro: "割り切れない研究所（以下「当サイト」）における利用者の情報の取り扱いについてご案内します。",
+    analyticsBody: "当サイトでは、利用状況の把握とサービスの改善のため、Google Analytics を利用しています。Google Analytics は Cookie 等を使用し、閲覧ページや利用状況などのデータを収集します。Google により IP アドレスなどの情報が処理される場合があります。",
+    googleDetails: "Google の説明を詳しく見る", privacyChanges: "プライバシーポリシーの変更",
+    privacyChangesBody: "情報の取り扱いやサービス内容の変更に合わせ、本ポリシーを見直すことがあります。変更後の内容はこのページに掲載します。",
+    results: ["3.14まで頑張りましたが、伝わりませんでした", "3で伝えるには、雑すぎました", "πでは伝わりません", "τで伝えるのは良いかも", "このメッセージは伝わりません", "eでは伝わるのかな？"],
+  },
+  en: {
+    brand: "The Indivisible Lab", messageTitle: "Say it with π", message: "Message", send: "Send with π",
+    required: "Please enter a message.", tooLong: "Please enter no more than 200 characters.",
+    result: "Message result", retry: "Try another message", copy: "Copy share link", shareLink: "Share link",
+    copied: "Link copied.", copyFailed: "Could not copy. Select and copy the link.", share: "Share", shareX: "Share on X",
+    progress: "This is taking a while because it cannot be divided evenly.", search: "Searching for more digits of π", piDay: "Today is π Day.", tauDay: "Today is τ Day.",
+    contact: "Contact", privacy: "Privacy Policy", footer: "Footer", analytics: "Analytics",
+    privacyIntro: "This page explains how The Indivisible Lab handles visitor information.",
+    analyticsBody: "We use Google Analytics to understand site usage and improve the service. Google Analytics uses cookies and similar technologies to collect data such as pages viewed and usage. Google may process information including IP addresses.",
+    googleDetails: "Learn more from Google", privacyChanges: "Changes to this policy",
+    privacyChangesBody: "We may revise this policy when our information handling or services change. Updates will be posted on this page.",
+    results: ["We made it to 3.14, but the message did not get through.", "3 was too rough to convey the message.", "It did not get through using π.", "Perhaps τ would work better.", "This message did not get through.", "Could e get the message through?"],
+  },
+} as const;

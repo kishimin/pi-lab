@@ -1,12 +1,13 @@
 import { BrowserRouter } from "react-router";
 import { RouterContents } from "../router/router";
+import { LanguageProvider } from "../../i18n/language-provider";
 
 /** App */
 function App() {
   return (
-    <BrowserRouter>
+    <LanguageProvider><BrowserRouter>
       <RouterContents />
-    </BrowserRouter>
+    </BrowserRouter></LanguageProvider>
   );
 }
 
