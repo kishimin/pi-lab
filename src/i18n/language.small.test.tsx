@@ -7,6 +7,7 @@ import { useLanguage } from "./language-context";
 import { Header } from "../components/header";
 import { Links } from "../features/pi-loop/components/links";
 import { MessageResult } from "../features/pi-message/components/message-result";
+import { RouterContents } from "../app/router/router";
 
 const Example = () => {
   const { language, setLanguage } = useLanguage();
@@ -33,4 +34,12 @@ test("言語を変更しても共有リンクを保ち、結果を選択言語�
   await user.click(screen.getByRole("button", { name: "English" }));
   expect(screen.getByRole("heading", { name: "It did not get through using π." })).toBeVisible();
   expect(screen.getByRole("textbox", { name: "Share link" })).toHaveValue("https://example.com/pi-message/shared#result=2");
+});
+
+test("英語で入力が空の場合は英語でエラーを案内する", async () => {
+  const user = userEvent.setup();
+  render(<LanguageProvider><MemoryRouter initialEntries={["/pi-message"]}><RouterContents /></MemoryRouter></LanguageProvider>);
+  await user.click(screen.getByRole("button", { name: "English" }));
+  await user.click(screen.getByRole("button", { name: "Send with π" }));
+  expect(screen.getByText("Please enter a message.")).toBeVisible();
 });
