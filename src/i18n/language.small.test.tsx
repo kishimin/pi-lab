@@ -43,3 +43,11 @@ test("英語で入力が空の場合は英語でエラーを案内する", async
   await user.click(screen.getByRole("button", { name: "Send with π" }));
   expect(screen.getByText("Please enter a message.")).toBeVisible();
 });
+
+test("英語でプライバシーポリシーとアクセス解析の説明を読める", async () => {
+  const user = userEvent.setup();
+  render(<LanguageProvider><MemoryRouter initialEntries={["/privacy"]}><RouterContents /></MemoryRouter></LanguageProvider>);
+  await user.click(screen.getByRole("button", { name: "English" }));
+  expect(screen.getByRole("heading", { name: "Privacy Policy" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Analytics" })).toBeVisible();
+});
