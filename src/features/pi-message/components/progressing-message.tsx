@@ -24,4 +24,3 @@ export const Progress = ({ variant = "standard", dayMessage = null }: Props) => 
     </main>
   );
 };
-
