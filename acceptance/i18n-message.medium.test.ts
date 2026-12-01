@@ -27,5 +27,5 @@ test("共有結果とプライバシーポリシーを選択した言語で読�
   await expect(page.getByRole("heading", { name: "Privacy Policy" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Analytics" })).toBeVisible();
   await page.getByRole("button", { name: "日本語" }).click();
-  await expect(page.getByRole("heading", { name: "プライバシーポリシー" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "プライバシーポリシー", exact: true })).toBeVisible();
 });
