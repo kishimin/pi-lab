@@ -1,9 +1,15 @@
+import { useLanguage } from "../../../i18n/language-context";
+import { messages } from "../../../i18n/messages";
+
 type Props = {
   variant?: "standard" | "search";
   dayMessage?: string | null;
 };
 
 export const Progress = ({ variant = "standard", dayMessage = null }: Props) => {
+  const { language } = useLanguage();
+  const text = messages[language];
+  const displayedDay = dayMessage === messages.ja.piDay ? text.piDay : dayMessage === messages.ja.tauDay ? text.tauDay : dayMessage;
   return (
     <main
       className={
@@ -13,8 +19,8 @@ export const Progress = ({ variant = "standard", dayMessage = null }: Props) => 
       <h3 className={variant === "search" ? "break-all motion-safe:animate-bounce" : "break-all motion-safe:animate-pulse"}>
         {"3.14159265358979323846264338327950288419716939937510..."}
       </h3>
-      <h3>{variant === "search" ? "πの続きを探しています" : "割り切れないため処理に時間がかかっています"}</h3>
-      {dayMessage && <p className="text-xl">{dayMessage}</p>}
+      <h3>{variant === "search" ? text.search : text.progress}</h3>
+      {displayedDay && <p className="text-xl">{displayedDay}</p>}
     </main>
   );
 };

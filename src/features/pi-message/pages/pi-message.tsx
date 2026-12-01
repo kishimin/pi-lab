@@ -9,10 +9,14 @@ import { generateMessageResult } from "../utils/pi-message";
 import { getPiDayMessage } from "../utils/pi-day";
 import { createShareUrl, readSharedResult } from "../utils/share-result";
 import { Layout } from "../../../components/layout";
-import { pageTitles, paths } from "../../../types/page-texts";
+import { paths } from "../../../types/page-texts";
 import { Navigate, useLocation } from "react-router";
+import { useLanguage } from "../../../i18n/language-context";
+import { messages } from "../../../i18n/messages";
 
 export const PiMessagePage = () => {
+  const { language } = useLanguage();
+  const text = messages[language];
   const { hash } = useLocation();
   const [sharedResult] = useState(() => readSharedResult(hash));
   const [result, setResult] = useState<string | null>(sharedResult);
@@ -63,7 +67,7 @@ export const PiMessagePage = () => {
   switch (pageType) {
     case "input":
       return (
-        <Layout title={pageTitles.piMessage}>
+        <Layout title={text.messageTitle}>
           <main
             className={
               "flex flex-1 items-center justify-center px-4 py-6 sm:p-8"
@@ -82,7 +86,7 @@ export const PiMessagePage = () => {
                   htmlFor={"message"}
                   className={errors.message ? "text-red-600" : undefined}
                 >
-                  {"メッセージ"}
+                  {text.message}
                 </label>
                 <input
                   id={"message"}
@@ -92,14 +96,14 @@ export const PiMessagePage = () => {
                   {...register("message")}
                 />
                 {errors.message && (
-                  <p className={"text-red-600"}>{errors.message.message}</p>
+                  <p className={"text-red-600"}>{errors.message.type === "too_big" ? text.tooLong : text.required}</p>
                 )}
               </div>
 
               <button
                 className={"mt-6 rounded bg-[#7cc7e8] px-4 py-2 shadow"}
               >
-                {"πで伝える"}
+                {text.send}
               </button>
             </form>
           </main>
@@ -111,7 +115,7 @@ export const PiMessagePage = () => {
 
     case "result":
       return (
-        <Layout title={pageTitles.piMessage}>
+        <Layout title={text.messageTitle}>
           <MessageResult
             message={result ?? "πでは伝わりません"}
             shareUrl={createShareUrl(new URL(paths.sharedMessage, window.location.origin).toString(), result ?? "πでは伝わりません")}
