@@ -44,6 +44,14 @@ test("英語で入力が空の場合は英語でエラーを案内する", async
   expect(screen.getByText("Please enter a message.")).toBeVisible();
 });
 
+test("英語で文字数上限を超えると英語でエラーを案内する", async () => {
+  const user = userEvent.setup();
+  render(<LanguageProvider><MemoryRouter initialEntries={["/pi-message"]}><RouterContents /></MemoryRouter></LanguageProvider>);
+  await user.click(screen.getByRole("button", { name: "English" }));
+  await user.type(screen.getByRole("textbox", { name: "Message" }), "a".repeat(201));
+  expect(screen.getByText("Please enter no more than 200 characters.")).toBeVisible();
+});
+
 test("英語でプライバシーポリシーとアクセス解析の説明を読める", async () => {
   const user = userEvent.setup();
   render(<LanguageProvider><MemoryRouter initialEntries={["/privacy"]}><RouterContents /></MemoryRouter></LanguageProvider>);
